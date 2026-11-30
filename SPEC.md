@@ -23,8 +23,24 @@ detect_parking.py  →  OpenCV lee frame  →  YOLOv8n detecta vehículos  →  
 - Anotado visual (bounding box rojo) y export JSON estructurado.
 - Modo headless (`--no-display`) para servidores sin pantalla.
 
-### Próximos pasos técnicos (v2+)
-- API REST (FastAPI) para recibir frames vía HTTP y devolver ocupación por zona.
+### API REST (v2) — ya implementada
+`api.py` expone dos endpoints con FastAPI/uvicorn:
+
+- `GET /health` → health check (`{"status": "ok", "service": "parking-cordoba"}`)
+- `POST /detect` → recibe archivo de imagen (multipart/form-data) y devuelve:
+  ```json
+  {
+    "ocupados": 0,
+    "total_vehiculos": 0,
+    "vehiculos": [
+      {"clase": "car", "confianza": 0.92, "bbox": [x1, y1, x2, y2]}
+    ]
+  }
+  ```
+- Correr: `uvicorn api:app --host 0.0.0.0 --port 8000`
+- Dependencias nuevas: `fastapi`, `uvicorn`, `python-multipart`.
+
+### Próximos pasos técnicos (v3+)
 - Integración con cámaras IP / RTSP en tiempo real.
 - Mapa de calor de ocupación por zona de Córdoba.
 - Endpoint de disponibilidad en tiempo real para app móvil.
