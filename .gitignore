@@ -1,5 +1,10 @@
 __pycache__/
-*.py[cod]
-*.pt
-output.mp4
-output.jpg
+*.pyc
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+detecciones_test.json
+output_test.jpg
+resultado.jpg
