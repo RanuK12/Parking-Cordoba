@@ -41,7 +41,7 @@ detect_parking.py  →  OpenCV lee frame  →  YOLOv8n detecta vehículos  →  
 - Dependencias nuevas: `fastapi`, `uvicorn`, `python-multipart`.
 
 ### Próximos pasos técnicos (v3+)
-- Integración con cámaras IP / RTSP en tiempo real.
+- Integración con cámaras IP / RTSP en tiempo real (`--input rtsp://...` ya soportado).
 - Mapa de calor de ocupación por zona de Córdoba.
 - Endpoint de disponibilidad en tiempo real para app móvil.
 

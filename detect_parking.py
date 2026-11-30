@@ -133,7 +133,8 @@ def main():
     parser.add_argument('--no-display', dest='no_display', action='store_true', help='Modo headless: no mostrar ventanas')
     args = parser.parse_args()
 
-    if not os.path.isfile(args.input):
+    es_url = args.input.lower().startswith(('rtsp://', 'http://', 'https://'))
+    if not es_url and not os.path.isfile(args.input):
         print(f'Error: el archivo de entrada no existe: {args.input}', file=sys.stderr)
         sys.exit(1)
 
