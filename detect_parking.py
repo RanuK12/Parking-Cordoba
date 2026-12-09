@@ -18,9 +18,15 @@ except Exception as exc:
 
 
 def detect_parking_spaces(frame):
-    """Detecta vehículos en un frame y devuelve bboxes ocupados y detecciones."""
-    results = model(frame)
-    boxes = results[0].boxes
+    """Detecta vehículos en un frame y devuelve bboxes ocupados y detecciones.
+    Si YOLO falla en un frame, devuelve listas vacías en vez de tirar excepción.
+    """
+    try:
+        results = model(frame)
+        boxes = results[0].boxes
+    except Exception as exc:
+        print(f'Advertencia: detección falló en un frame ({exc}), se omite.', file=sys.stderr)
+        return [], []
 
     occupied = []
     detections = []
@@ -57,6 +63,10 @@ def process_video(video_path, output_path, json_out_path=None, display=True):
     fps = cap.get(cv2.CAP_PROP_FPS) or 20.0
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')
     out = cv2.VideoWriter(output_path, fourcc, fps, (width, height))
+    if not out.isOpened():
+        cap.release()
+        print(f'Error: no se pudo crear el archivo de salida: {output_path}', file=sys.stderr)
+        sys.exit(1)
 
     all_frames = []
     frame_idx = 0
