@@ -1,44 +1,46 @@
-# parking-cordoba
+# Parking Córdoba
 
-Sistema de estacionamiento en tiempo real para la ciudad de Córdoba con visión por computadora.
+Sistema de estacionamiento en tiempo real para Córdoba con visión por computadora (YOLOv8 + OpenCV).
 
-## Objetivo del producto
+## Estado del proyecto
 
-Detectar plazas de estacionamiento libres u ocupadas en tiempo real a partir de cámaras de video, exponiendo los datos mediante una API REST para que conductores y el municipio sepan dónde hay lugar disponible sin dar vueltas.
+Prototipo funcional de detección de vehículos en imágenes y videos. Próximos pasos: API REST, app de piloto y despliegue.
 
-## Documento maestro (spec técnica + negocio + piloto)
+## Requisitos
 
-### 1. Stack tecnológico
-
-- **Detección**: Python + OpenCV + YOLOv8 (ultralytics) para detectar vehículos en cada frame.
-- **API REST**: FastAPI (endpoints `/plazas`, `/estado/<zona>`, `/health`).
-- **Video**: captura desde RTSP o archivo de prueba local.
-- **Despliegue piloto**: Docker + docker-compose (cámara → contenedor de detección → API).
-
-### 2. Prototipo funcional (detect_parking.py)
-
-Script que recibe una imagen o video de entrada, detecta vehículos con YOLOv8, dibuja bounding boxes y guarda el resultado en `output.jpg`. Correr con un solo comando:
+Python 3.10+ y las dependencias de `requirements.txt`:
 
 ```bash
-python detect_parking.py --input prueba.jpg --output output.jpg
+pip install -r requirements.txt
 ```
 
-### 3. Modelo de negocio
+Se necesita el modelo `yolov8n.pt` en la raíz del proyecto (se descarga solo la primera vez que se ejecuta).
 
-- **Diferencial clave**: datos de ocupación en tiempo real vía visión por computadora (las apps existentes muestran mapas desactualizados).
-- **Ingresos**: suscripción B2B a parkings privados y municipios; API de datos para apps de terceros.
-- **Piloto**: una zona piloto en Córdoba (ej. centro o Nueva Córdoba) con 2-3 cámaras, validando precisión de detección vs. conteo manual durante 2 semanas.
+## Uso del prototipo
 
-### 4. Hoja de ruta
+Detección en una imagen o video (modo headless, sin ventanas):
 
-1. ✅ Prototipo de detección con una imagen (detect_parking.py).
-2. API REST con FastAPI exponiendo estado de plazas.
-3. Integración con video RTSP en tiempo real.
-4. Piloto en zona real de Córdoba con métricas de precisión.
-5. App móvil/web para conductores.
+```bash
+python detect_parking.py --input ruta/a/imagen.jpg --output salida.jpg --json-out detecciones.json --no-display
+```
 
-## Estado actual
+Opciones:
+- `--input` (requerido): ruta a imagen o video, o URL RTSP/HTTP de una cámara IP.
+- `--output`: archivo de salida (imagen o video anotado).
+- `--json-out`: guarda las detecciones en JSON.
+- `--no-display`: modo headless (no abre ventanas de OpenCV).
 
-- `detect_parking.py`: prototipo base de detección de vehículos con YOLOv8 + OpenCV.
-- `docs/mercado.md`: análisis de competencia y oportunidad de mercado en Córdoba.
-- Próximo: API REST y despliegue Docker.
+## Ejecutar los tests
+
+```bash
+python -m unittest test_detect.py
+```
+
+Valida que el prototipo detecte vehículos en una imagen sintética y que el flujo de procesamiento de imagen funcione en modo headless.
+
+## Estructura
+
+- `detect_parking.py`: prototipo de detección (YOLOv8 + OpenCV).
+- `api.py`: API REST con FastAPI (`GET /health`, `POST /detect`).
+- `test_detect.py`: tests del prototipo.
+- `requirements.txt`: dependencias.
