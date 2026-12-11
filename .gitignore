@@ -8,3 +8,6 @@ __pycache__/
 detecciones_test.json
 output_test.jpg
 resultado.jpg
+
+yolov8n.pt
+.evidencia/
